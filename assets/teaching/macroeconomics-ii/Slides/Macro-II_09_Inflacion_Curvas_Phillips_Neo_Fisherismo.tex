@@ -196,8 +196,8 @@
   \fi
 }
 
-\title[Macroeconomía II]{Sesión 9 \\ Inflación y curvas de Phillips}
-\subtitle{Política monetaria, expectativas y neo-fisherismo}
+\title[Macroeconomía II]{Sesión 9 \\ Modelo Nuevo Keynesiano Canónico}
+\subtitle{NKPC y Política Monetaria Óptima}
 \author[LECO]{Arturo López}
 \institute[CIDE]{Centro de Investigación y Docencia Económicas (CIDE)}
 \date[Otoño 2026]{Licenciatura en Economía, Otoño 2026}
@@ -211,93 +211,448 @@
 \begin{frame}{Objetivos de la sesión}
   \begin{itemize}
     \setlength{\itemsep}{0.60em}
-    \item Incorporar la inflación al modelo Nuevo-Keynesiano mediante una \cidehighlight{curva de Phillips}.
-    \item Analizar el mandato dual del banco central y los dilemas entre estabilidad de precios y actividad económica.
-    \item Estudiar el límite inferior de la tasa nominal y el mecanismo de la \cidehighlight{orientación futura}.
-    \item Introducir expectativas racionales y derivar los resultados neo-fisherianos del modelo.
-    \item Evaluar las reglas de Taylor, sus posibles problemas de indeterminación y una alternativa neo-fisheriana.
+    \item Incorporar inflación al modelo Nuevo Keynesiano mediante la \cidehighlight{Curva de Phillips Nuevo Keynesiana (NKPC)}.
+
+    \item Obtener una regla de política monetaria óptima.
+
+    \item Completamos así el \cidehighlight{Modelo Nuevo Keynesiano Canónico}: Curva IS Nuevo Keynesiana, NKPC y regla de política monetaria.
+    
+    \item Analizaremos un banco central con mandato dual y los dilemas entre estabilidad de precios y actividad económica.
+    
   \end{itemize}
 \end{frame}
+
+
+
+
+\begin{frame}{Inflación y rigidez nominal}
+\small
+  \begin{itemize}
+    \setlength{\itemsep}{0.62em}
+
+    \item En la sesión anterior, las empresas fijaban su precio antes de observar los choques macroeconómicos, con base en sus expectativas sobre la demanda agregada y los costos marginales del siguiente periodo.
+
+    \item En el periodo presente, las empresas observan los choques, pero la rigidez nominal les impide ajustar sus precios en respuesta a ellos.
+
+    \item Para que el nivel general de precios pueda variar en el periodo presente, suponemos que una fracción de las empresas puede reajustar su precio.
+
+    \item Al agregar las decisiones de precios, obtendrémos la \cidehighlight{Curva de Phillips Nuevo Keynesiana (NKPC)}, que relaciona la inflación presente con:
+    \begin{itemize}
+      \item la desviación de la producción respecto de su nivel de precios flexibles, y
+      \item la inflación esperada para el siguiente periodo.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+
+
 
 \section{Inflación y curva de Phillips}
 
-\begin{frame}{¿Por qué importa la inflación?}
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item La inflación anticipada genera costos de ajuste de precios, economías de efectivo y distorsiones tributarias.
-    \item La inflación no anticipada redistribuye riqueza entre acreedores y deudores y altera los rendimientos reales.
-    \item Con precios rígidos, no todas las empresas reajustan al mismo tiempo: la inflación modifica \textbf{precios relativos} y distorsiona la asignación de recursos.
-    \item Por ello, en el modelo Nuevo-Keynesiano la estabilidad de precios tiene valor social, incluso cuando la inflación es perfectamente anticipada.
-  \end{itemize}
+
+
+\begin{frame}{Microfundamentos del poder monopólico (I)}
+\small
+\begin{itemize}
+    \setlength{\itemsep}{0.55em}
+    
+    \item Supongamos que la economía está poblada por un continuo de empresas
+    $i\in[0,1]$ que operan bajo competencia monopolística.
+    
+    \item Cada empresa produce un producto diferenciado $y_i=zF_i(K_i,N_i)$ y fija su precio $p_i$.
+
+    \item El hogar consume $c_i$ unidades de cada producto. Su consumo
+    agregado está dado por el \cidehighlight{agregador de Dixit--Stiglitz}:
+    \[
+      C=\left[\int_0^1 c_i^{(\eta-1)/\eta}\,di\right]^{\eta/(\eta-1)},
+      \qquad \eta>1.
+    \]
+    donde parámetro $\eta$ es la elasticidad de sustitución entre variedades.
+
+\item El nivel general de precios está dado por el índice:
+\[
+  P=\left[\int_0^1 p_i^{1-\eta}\,di\right]^{1/(1-\eta)}
+\]
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Del modelo de precios rígidos a la inflación}
-  \begin{itemize}
-    \setlength{\itemsep}{0.62em}
-    \item En el capítulo anterior, algunas empresas fijaban su precio antes de observar los choques agregados.
-    \item Para estudiar inflación necesitamos describir cómo evoluciona el nivel general de precios cuando sólo una fracción de las empresas puede reajustarlo.
-    \item La relación resultante conecta la inflación presente con:
+
+
+
+
+\begin{frame}{Microfundamentos del poder monopólico (II)}
+
+El problema del hogar entonces es:
+\[
+  \max_{\{c_i,c_i'\}_{i\in[0,1]},\,\ell,\ell'}
+   U(C,\ell)+\beta U(C',\ell')
+\]
+sujeto a
+\[
+  \int_0^1 p_i c_i\,di
+  +\frac{1}{1+r} \int_0^1 p_i'c_i'\,di
+  =
+  w(h-\ell)+\Pi
+  +\frac{w'(h-\ell')+\Pi'}{1+r}.
+\]
+\end{frame}
+
+\begin{frame}{Microfundamentos del poder monopólico (III)}
+    $$
+    \mathcal{L} = U(C,\ell) + \beta U(C',\ell') + \lambda
+    \left[ 
+    w(h-\ell)+\Pi +\frac{w'(h-\ell')+\Pi'}{1+r}
+    -
+    \int_0^1 p_i c_i\,di - \frac{\int_0^1 p_i'c_i'\,di}{1+r}
+    \right]
+    $$
+    C.P.O.
+    \begin{align*}
+        &c_i: U_C \ \frac{\eta}{\eta - 1} \left[\int_0^1 c_i^{(\eta-1)/\eta}\,di\right]^{1/(\eta-1)} \frac{\eta - 1}{\eta } c_i^{-1 / \eta}
+        - \lambda p_i = 0
+    \end{align*}
+\end{frame}
+
+
+\begin{frame}{Microfundamentos del poder monopólico (IV)}
+Dado que 
+\begin{align*}
+  \left[\int_0^1 c_j^{(\eta-1)/\eta}\,dj\right]^{1/(\eta-1)}
+  &=
+  \left[\int_0^1 c_j^{(\eta-1)/\eta}\,dj\right]^{\eta/(\eta-1)-1}\\
+  &=
+  \frac{C}{\displaystyle\int_0^1 c_j^{(\eta-1)/\eta}\,dj}
+  =\frac{C}{C^{(\eta-1)/\eta}}
+  =C^{1/\eta}.
+\end{align*}
+entonces la C.P.O. del consumo presente del bien $i$ es:
+$$
+U_C \left(\frac{C}{c_i}\right)^{1/\eta}
+  = \lambda p_i 
+  \implies c_i= C\left(\frac{U_C}{\lambda p_i}\right)^\eta
+$$
+\end{frame}
+
+
+
+\begin{frame}{Microfundamentos del poder monopólico (V)}
+\small
+Sustituimos $c_i$ en el agregador de consumo:
+$$
+C = \left[\int_0^1 \left(C\left(\frac{U_C}{\lambda p_i}\right)^\eta \right)^{(\eta-1)/\eta}\,di\right]^{\eta/(\eta-1)}
+$$
+Simplificando y sustituyendo en la expresión que obtuvimos para $c_i$,
+\[
+  c_i=C\left(\frac{U_C}{\lambda p_i}\right)^\eta
+     =C\left(\frac{P}{p_i}\right)^\eta
+     \implies 
+     \boxed{c_i =C\left(\frac{p_i}{P}\right)^{-\eta}}
+\]
+
+Si toda la producción se destina al consumo, $y_i=c_i$ y $Y=C$.
+La \cidehighlight{demanda del bien $i$} entonces es:
+\[
+  \boxed{y_i(p_i)=Y\left(\frac{p_i}{P}\right)^{-\eta}}
+\]
+\end{frame}
+
+
+
+\begin{frame}{Microfundamentos del poder monopólico (VI)}
+\begin{itemize}
+    \item La empresa enfrenta la demanda $y_i(p_i)=Y(p_i/P)^{-\eta}$
+    y toma $Y$ y $P$ como dados.
+
+    \item Sea $CT_i(y_i)$ la función de costo total, con
+    $cmg_i(y_i)\equiv CT_i'(y_i)>0$ y $CT_i''(y_i)<0$.
+\end{itemize}
+
+El problema de la empresa entonces es:
+$$
+\max_{p_i} \ p_i\,y_i(p_i) - CT_i(y_i(p_i)) \quad \text{s.a.} \quad y_i(p_i) = Y\left(\frac{p_i}{P}\right)^{-\eta}
+$$
+    C.P.O.
+    \[
+  y_i(p_i)+p_i\frac{dy_i}{dp_i}
+  -cmg_i(y_i(p_i))\frac{dy_i}{dp_i}=0
+\]
+\end{frame}
+
+
+\begin{frame}{Microfundamentos del poder monopólico (VII)}
+Simplificando la C.P.O., obtenemos que
+    \[
+      \underbrace{ p_i \left(1 - \frac{1}{\eta} \right)}_{\text{Ingreso marginal}}
+      = cmg
+      \implies
+      p_i = \underbrace{\frac{\eta}{\eta-1}}_{\text{Markup}} cmg
+    \]
+\begin{itemize}
+    \item Como $\eta>1$, entonces $\frac{\eta}{\eta-1}>1$.
+
+    \item En competencia monopolística, las empresas fijan su \cidehighlight{precio por encima del costo marginal}. En particular, con un margen, o \textit{markup}, deseado que maximiza sus beneficios.
+
+    \item Cuanto más elástica es la demanda, menor es el \textit{markup}. 
+    \item En particular, $\frac{\eta }{\eta -1} \to 1$ cuando $\eta \to \infty$.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Precio y markup}
+    \centering
+    \figura[5.8cm]{fig_14.2.1.png}
+    \fuentefigura{Kurlat, 2020, fig. 14.2.1}
+\end{frame}
+
+\begin{frame}{Choque de demanda}
+    \centering
+    \figura[5.8cm]{fig_14.3.1..png}
+    \fuentefigura{Kurlat, 2020, fig. 14.3.1}
+\end{frame}
+
+\begin{frame}{Rigidez de precios}
+\vspace{0.2cm}
+    \centering
+    \figura[5.6cm]{fig_14.3.2.png}
+    \fuentefigura{Kurlat, 2020, fig. 14.3.2}
+\end{frame}
+
+\begin{frame}{Introduciendo rigidez de precios}
+\small
     \begin{itemize}
-      \item el nivel de actividad respecto de la producción con precios flexibles; y
-      \item la inflación futura anticipada.
+    \setlength{\itemsep}{0.4em}
+    \item La \cidehighlight{rigidez de precios} implica que las empresas no pueden cambiar sus precios en respuesta inmediata a cambios en la demanda y/o en los costos de su producción.
+    \item Diferentes formas de modelar la rigidez de precios, las cuales se suelen clasificar en fijación de precios \textbf{dependiente del estado} (\textit{state-dependent}) y \textbf{dependiente del tiempo} (\textit{time-dependent}).
+    \item Modelos \textit{state-dependent}: costos de ajuste (e.g. Rotemberg, 1982). Si
+    cambiar el precio tiene un costo fijo (\textit{costo de menú}), la empresa reajusta cuando la ganancia de hacerlo supera ese costo.
+    \item Modelos \textit{time-dependent}: las empresas ajustan su precio con el paso del tiempo (e.g. contratos).
+    \item El modelo \textit{time-dependent} más utilizado es el de Calvo (1983).
     \end{itemize}
-    \item Esta relación es la \cidehighlight{curva de Phillips Nuevo-Keynesiana}.
-  \end{itemize}
 \end{frame}
 
-\begin{frame}{Fijación de precios a la Calvo}
+
+\begin{frame}{Fijación de precios \textit{à la} Calvo (I)}
   \begin{itemize}
     \setlength{\itemsep}{0.58em}
-    \item En cada periodo, cada empresa recibe aleatoriamente la oportunidad de reajustar su precio.
-    \item La probabilidad de reajuste es independiente del tiempo transcurrido desde el último cambio.
-    \item La empresa que reajusta elige un precio \textit{forward-looking}: pondera los costos marginales y la demanda esperados mientras su precio permanezca fijo.
+    \item En cada periodo, una fracción $1-\theta$ de las empresas, seleccionadas al azar, puede reajustar su precio. La fracción restante, $\theta$, mantiene el precio del periodo anterior.
+    \item La empresa que reajusta elige un precio \textit{forward-looking}: considera los costos marginales y la demanda esperados mientras su precio permanezca vigente. La probabilidad de que siga fijo en $t+k$ es $\theta^k$.
     \item Las empresas que no reajustan satisfacen la demanda al precio previamente elegido.
+    \item Un mayor nivel de actividad eleva los costos marginales y el precio óptimo; una mayor inflación futura esperada induce a reajustar más el precio hoy.
   \end{itemize}
-
-  \begin{block}{Implicación}
-    Un mayor nivel de actividad eleva los costos marginales y el precio óptimo; una mayor inflación futura esperada induce a reajustar más el precio hoy.
-  \end{block}
 \end{frame}
 
-\begin{frame}{Curva de Phillips Nuevo-Keynesiana}
-  Definamos la brecha de producto con la convención usual:
+
+
+\begin{frame}{Fijación de precios a la Calvo (II)}
+    La empresa elige el logaritmo del precio, $p^F_t$, para minimizar la pérdida esperada y descontada de beneficios, expresada en la siguiente \cidehighlight{función de pérdida}:
+    $$
+    \min_{p^F_t}
+      L(p^F_t)=\sum_{k=0}^{\infty}(\theta\beta)^k
+      \mathbb{E}_t\!\left[(p^F_t-p^*_{t+k})^2\right]
+    $$
+    donde $\beta\in(0,1)$ es el factor de descuento y $p^*_{t+k}$ es el logaritmo del precio que la empresa elegiría en $t+k$ si pudiera ajustar su precio en ese periodo.
+\end{frame}
+
+
+\begin{frame}{Fijación de precios à la Calvo (III)}
+\small
+\begin{itemize}
+    \setlength{\itemsep}{0.75em}
+
+    \item \cidehighlight{Pérdida de beneficios.}
+    El término $(p^F_t-p^*_{t+k})^2$ aproxima la pérdida de beneficios
+    en $t+k$ si el precio elegido hoy sigue vigente. Cuanto más se
+    aleje $p^F_t$ del precio óptimo de ese periodo, mayor será la pérdida.
+
+    \item \cidehighlight{Horizonte de decisión.}
+    La suma comienza en $k=0$, porque el precio se aplica desde hoy,
+    e incluye todos los periodos futuros en los que podría seguir vigente.
+
+    \item \cidehighlight{Peso de las pérdidas futuras.}
+    Cada pérdida esperada recibe el peso
+    \[
+      (\theta\beta)^k
+      =
+      \underbrace{\beta^k}_{\text{Descuento intertemporal}}
+      \,\underbrace{\theta^k}_{\text{Probabilidad de que siga vigente}}.
+    \]
+    Una pérdida lejana pesa menos porque se descuenta más y porque
+    es menos probable que la empresa siga cobrando el precio que fijó hoy.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Calvo en dos periodos}
+Si consideramos dos periodos y \textit{perfect-foresight}, la función de pérdida es
+    $$
+    L(p^F) = 
+      \ (p^F- p^*)^2 + (\beta \theta) (p^F-(p')^*)^2
+    $$
+con probabilidad $\theta$, la empresa seguirá cobrando en el futuro el precio que fija en el presente.
+
+\vspace{0.2cm}
+
+C.P.O.
+$$
+2(p^F - p^*) + 2(\beta \theta) (p^F-(p')^*) = 0
+$$
+Luego,
+$$
+p^F = \frac{p^* + \beta \theta (p')^*}{1 + \beta \theta}
+$$
+\end{frame}
+
+\begin{frame}{Curva de Phillips Nuevo Keynesiana (I)}
+En el presente, una fracción $\theta$ mantiene su precio y una fracción $1-\theta$ fija $p^F$. El logaritmo del
+nivel general de precios es:        
+        $$
+        p = \theta p_{-1} + (1-\theta)p^F
+        $$
+
+La inflación en el periodo presente por lo tanto es:
+\begin{align*}
+  \pi &= p-p_{-1}=(1-\theta)(p^F-p_{-1})
+\end{align*}
+Además,
+\[
+  p^F-p=\frac{\theta}{1-\theta}\pi
+\]
+En el futuro, $p^F = (p')^*$ de modo que
+\begin{align*}
+  (p')^*-p=\frac{\pi'}{1-\theta}.
+\end{align*}
+
+\end{frame}
+
+
+
+\begin{frame}{Curva de Phillips Nuevo Keynesiana (III)}
+\small
+
+La condición de primer orden de la empresa que reajusta hoy es
+\[
+  2(p^F-p^*)+2\beta\theta\bigl(p^F-(p')^*\bigr)=0.
+\]
+Simplificando y restando $(1+\beta \theta)p$ por ambos lados:
+\begin{align*}
+  (1+\beta\theta)(p^F-p)
+     = (p^*-p)+\beta\theta\bigl((p')^*-p\bigr)
+\end{align*}
+Sustituyendo las dos distancias que ya expresamos en términos de inflación, y simplificando:
+\[
+  \pi
+  =\frac{1-\theta}{\theta(1+\beta\theta)}(p^*-p)
+  +\frac{\beta}{1+\beta\theta}\pi'.
+\]
+\end{frame}
+
+\begin{frame}{Curva de Phillips Nuevo Keynesiana (IV)}
+
+El precio deseado $p^*$ para el presente es el logaritmo del precio que la empresa en competencia monopolística elegiría bajo precios flexibles. En logaritmos,
+\[
+  p^*=\mu+cmg,
+  \qquad
+  \mu=\log\!\left(\frac{\eta}{\eta-1}\right).
+\]
+
+Como $cmg$ es el logaritmo del costo marginal nominal, $cmg-p$ es el logaritmo del costo marginal real. El costo marginal real óptimo es $-\mu$. Por lo tanto,
+\[
+  p^*-p
+  =\mu+cmg-p
+  =\underbrace{(cmg-p)-(-\mu)}_{\text{Brecha del costo marginal real}}.
+\]
+\end{frame}
+
+
+\begin{frame}{Curva de Phillips Nuevo Keynesiana (V)}
+\small
+\cidehighlight{Fluctuaciones del costo marginal real generan fluctuaciones del markup respecto al markup deseado}.
+\[
+  \underbrace{\mu+cmg-p}_{\text{Brecha del costo marginal real}}
+  =
+  -\underbrace{\bigl[(p-cmg)-\mu\bigr]}_{\text{Brecha del \textit{markup}}}.
+\]
+
+\cidehighlight{Cuando el \textit{markup} queda por debajo del deseado,
+las empresas que pueden reajustar presionan la inflación al alza}.
+
+\end{frame}
+
+
+\begin{frame}{Curva de Phillips Nuevo Keynesiana (VI)}
+\small
+
+Al sustituir en la ecuación anterior obtenemos la
+\cidehighlight{Curva de Phillips Nuevo Keynesiana (NKPC)} de dos periodos.
+\[
+  \pi
+  =\frac{1-\theta}{\theta(1+\beta\theta)}
+    (\mu+cmg-p)
+   +\frac{\beta}{1+\beta\theta}\pi'
+\]
+
+Supongamos que la brecha del costo marginal real es proporcional a la brecha del producto (procíclica),
+\[
+  \mu+cmg-p
+  =\lambda(Y-Y^*),
+  \qquad \lambda>0,
+\]
+donde \(Y^*\) es la producción que prevalecería con precios flexibles. Entonces
+\[
+  \boxed{
+    \pi
+    =\frac{\lambda(1-\theta)}{\theta(1+\beta\theta)}
+      (Y-Y^*)
+     +\frac{\beta}{1+\beta\theta}\pi'
+  }.
+\]
+\end{frame}
+
+
+\begin{frame}{Curva de Phillips Nuevo-Keynesiana (VII)}
+  Definamos 
+  $$
+  \kappa \equiv \frac{\lambda(1-\theta)}{\theta(1+\beta\theta)}, \quad \varphi \equiv \frac{\beta}{1+\beta\theta}
+  $$
+  Entonces, la NKPC se puede expresar como
   \[
-    x_t \equiv Y_t-Y_t^{m},
-  \]
-  donde \(Y_t^{m}\) es la producción que prevalecería con precios flexibles. Entonces,
-  \[
-    \boxed{\pi_t=\kappa x_t+\beta E_t\pi_{t+1}},
-    \qquad \kappa>0,\quad 0<\beta<1.
+    \boxed{\pi=\kappa (Y-Y^*)+ \varphi \pi'},
+    \qquad \kappa>0,\quad 0<\varphi<1.
   \]
 
   \begin{itemize}
     \setlength{\itemsep}{0.45em}
-    \item Si \(Y_t>Y_t^m\), los costos marginales y la inflación aumentan.
-    \item Si \(Y_t<Y_t^m\), la brecha es negativa y la inflación disminuye.
-    \item Una mayor inflación futura esperada eleva la inflación presente.
+    \item Si \(Y>Y^*\), los costos marginales aumentan $\implies$ inflación aumentan.
+    \item Si \(Y<Y^*\), los costos marginales disminuyen $\implies$ inflación se reduce.
+    \item Un aumento en las expectativas de inflación aumenta la inflación presente.
   \end{itemize}
-
-  \begin{alertblock}{Convención de Williamson}
-    El libro denomina brecha recesiva a \(Y_t^m-Y_t=-x_t\). Ambas convenciones describen el mismo mecanismo.
-  \end{alertblock}
 \end{frame}
 
-\begin{frame}{Relación de Fisher y tasa natural}
-  \begin{itemize}
-    \setlength{\itemsep}{0.62em}
-    \item El banco central controla la tasa de interés nominal \(R_t\), pero las decisiones intertemporales dependen de la tasa real:
+
+
+\section{Modelo Nuevo Keynesiano Canónico}
+
+\begin{frame}{Política monetaria}
+\small
+\begin{itemize}
+    \setlength{\itemsep}{0.7em}
+
+    \item El banco central fija la tasa de interés nominal $R$.
+
+    \item Por la ecuación de Fisher, la tasa de interés real $r$ está dada por
     \[
-      \boxed{r_t=R_t-E_t\pi_{t+1}}.
+      r = R-\pi'
     \]
-    \item La \cidehighlight{tasa real natural} \(r_t^n\) es la tasa compatible con \(Y_t=Y_t^m\), es decir, con una brecha de producto igual a cero.
-    \item Si \(r_t>r_t^n\), el gasto presente es insuficiente y \(x_t<0\).
-    \item Si \(r_t<r_t^n\), el gasto presente es elevado y \(x_t>0\).
-  \end{itemize}
+    tratando la aproximación de primer orden como una igualdad.
+    
+    \item La \cidehighlight{tasa de interés real natural}, o tasa de interés \textit{Wickselliana},
+    $r^*$, es la tasa real de equilibrio que prevalecería si los
+    precios fueran flexibles en ambos periodos. Es decir, la tasa real consistente con $Y=Y^*$.
+\end{itemize}
 \end{frame}
 
-\section{Modelo Nuevo-Keynesiano básico}
-
-\begin{frame}{El modelo Nuevo-Keynesiano básico}
+\begin{frame}{El Modelo Nuevo-Keynesiano con Curva de Phillips}
   \centering
   \figura[6.25cm]{fig_15_1_modelo_nk.png}
   \fuentefigura{Williamson (2018), figura 15.1.}
@@ -306,147 +661,105 @@
 \begin{frame}{Determinación del equilibrio}
   \begin{enumerate}
     \setlength{\itemsep}{0.72em}
-    \item El banco central fija la tasa nominal \(R_t\).
+    \item El banco central fija la tasa nominal \(R\).
     \item Dada la inflación futura esperada, se determina la tasa real:
     \[
-      r_t=R_t-E_t\pi_{t+1}.
+      r=R-\pi'.
     \]
-    \item La tasa real determina el gasto deseado y el producto \(Y_t=Y^d(r_t)\).
-    \item Dado \(Y_t\), la curva de Phillips determina la inflación presente:
+    \item La tasa real determina la demanda agregada y el la producción \(Y=Y^d(r)\).
+    \item Dado \(Y\), la curva de Phillips determina la inflación presente:
     \[
-      \pi_t=\kappa(Y_t-Y_t^m)+\beta E_t\pi_{t+1}.
+      \pi=\kappa(Y-Y^m)+\varphi \pi'.
     \]
   \end{enumerate}
-
-  \begin{block}{Modelo básico}
-    En esta primera versión, \(E_t\pi_{t+1}\) se trata como una variable exógena.
-  \end{block}
 \end{frame}
 
-\begin{frame}{Mandato dual del banco central}
-  \begin{itemize}
-    \setlength{\itemsep}{0.55em}
-    \item El banco central desea estabilizar la inflación alrededor de su meta \(\pi^*\).
-    \item También desea cerrar la brecha de producto: \(Y_t=Y_t^m\).
-    \item Una representación reducida de sus pérdidas es
-    \[
-      \mathcal{L}_t=(\pi_t-\pi^*)^2+\lambda x_t^2,
-      \qquad \lambda>0.
-    \]
-    \item Si \(r_t=r_t^n\) y la inflación esperada es consistente con la meta, ambos objetivos pueden alcanzarse simultáneamente.
-    \item Ante ciertos choques, el banco central enfrenta una disyuntiva entre inflación y actividad.
-  \end{itemize}
+
+\begin{frame}{Política monetaria óptima (I)}
+El banco central resuelve el siguiente problema
+\[
+  \min_{\tilde \pi,\tilde Y}\; L = 
+  \lambda_\pi(\pi-\pi^*)^2+\lambda_Y(Y-Y^*)^2
+  \quad \text{s.a.}\quad
+  \pi=\kappa(Y-Y^*)+\varphi\pi',
+\]
+donde $L$ es la función de \cidehighlight{pérdida social}.
+
+\vspace{0.3cm}
+De las C.P.O., obtenemos:
+\[
+  \boxed{Y-Y^*=-\frac{\lambda_\pi}{\lambda_Y}\kappa(\pi-\pi^*)}
+\]
+
+\begin{itemize}
+\small
+    \item El banco central enfrenta una disyuntiva entre inflación y actividad.
+    \item Si la inflación supera la meta, el banco central acepta una brecha negativa del producto para contenerla. En ese punto, el beneficio marginal de reducir la inflación iguala el costo marginal de ampliar la brecha del producto.
+\end{itemize}
+
 \end{frame}
 
-\begin{frame}{Caída de la tasa real natural}
+\begin{frame}{Política monetaria óptima (II)}
+  \centering
+  \figura[6.25cm]{fig_15.2.3.png}
+  \fuentefigura{Kurlat (2020), figura 15.2.3}
+\end{frame}
+
+
+\begin{frame}{Caída de la tasa real natural (I)}
   \centering
   \figura[6.25cm]{fig_15_2_tasa_natural.png}
   \fuentefigura{Williamson (2018), figura 15.2.}
 \end{frame}
 
-\begin{frame}{El dilema de política monetaria}
+\begin{frame}{Caída de la tasa real natural (II)}
   \begin{itemize}
     \setlength{\itemsep}{0.62em}
     \item Una caída de \(r^n\) deja a la tasa real vigente por encima de su nivel natural.
     \item Si el banco central no modifica \(R\), mantiene la inflación en la meta, pero permite una brecha recesiva.
-    \item Si reduce \(R\) hasta igualar \(r=r^n\), cierra la brecha, pero la inflación supera la meta.
+    \item Si reduce \(R\) hasta igualar \(r=r^*\), cierra la brecha, pero la inflación supera la meta.
     \item Si valora ambos objetivos, elige una respuesta intermedia: tolera desviaciones moderadas de inflación y producto.
   \end{itemize}
-
-  \begin{block}{Idea central}
-    El choque desplaza el nivel de actividad compatible con precios flexibles; la rigidez nominal impide alcanzar simultáneamente ambos objetivos.
-  \end{block}
 \end{frame}
 
-\begin{frame}{Aumento de la inflación futura esperada}
+\begin{frame}{Aumento de las expectativas de inflación (I)}
   \centering
   \figura[6.25cm]{fig_15_3_inflacion_esperada.png}
   \fuentefigura{Williamson (2018), figura 15.3.}
 \end{frame}
 
-\begin{frame}{Respuesta ante mayores expectativas de inflación}
-  \begin{itemize}
+\begin{frame}{Aumento de las expectativas de inflación (II)}
+\begin{itemize}
     \setlength{\itemsep}{0.58em}
-    \item El aumento de \(E_t\pi_{t+1}\) desplaza la curva de Phillips hacia arriba.
-    \item Si \(R_t\) aumenta uno a uno con la inflación esperada, \(r_t\) no cambia: el producto permanece constante, pero la inflación aumenta.
-    \item Para mantener \(\pi_t=\pi^*\), el banco central debe aumentar \(R_t\) más que proporcionalmente, elevando \(r_t\) y reduciendo el producto.
+    \item El aumento de \(\pi ' \) desplaza la curva de Phillips hacia arriba.
+    \item Si \(R\) aumenta uno a uno con la inflación esperada, \(r\) no cambia: el producto permanece constante, pero la inflación aumenta.
+    \item Para mantener \(\pi=\pi^*\), el banco central debe aumentar \(R\) más que proporcionalmente, elevando \(r\) y reduciendo el producto.
+    \item La respuesta de política monetaria más que uno-a-uno a un aumento de la inflación es conocida como el \textbf{principio de Taylor}.
     \item Una respuesta intermedia distribuye el costo entre inflación por encima de la meta y una brecha recesiva.
   \end{itemize}
-
-  \begin{alertblock}{Principio de Taylor}
-    La lógica convencional prescribe aumentar la tasa nominal más que uno a uno ante un aumento persistente de la inflación.
-  \end{alertblock}
 \end{frame}
 
-\section{Evidencia y límite inferior}
 
-\begin{frame}{La curva de Phillips en los datos}
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item Phillips documentó originalmente una relación negativa entre inflación salarial y desempleo.
-    \item En el modelo moderno, la inflación depende de la brecha de actividad y de las expectativas de inflación.
-    \item Por ello, una correlación simple entre inflación y desempleo no identifica una curva estructural estable.
-    \item Cambios en expectativas, choques de oferta y modificaciones de la regla monetaria desplazan la relación observada.
-  \end{itemize}
+\section{Zero Lower Bound}
 
-  \begin{block}{Predicción condicional}
-    Manteniendo constantes las expectativas y los choques de costos, una mayor actividad económica debería asociarse con mayor inflación.
-  \end{block}
-\end{frame}
-
-\begin{frame}{Una curva de Phillips para Estados Unidos}
-  \centering
-  \figura[6.10cm]{fig_15_4_phillips_1949_2016.png}
-  \fuentefigura{Williamson (2018), figura 15.4.}
-\end{frame}
-
-\begin{frame}{La relación después de la Gran Recesión}
-  \centering
-  \figura[6.10cm]{fig_15_5_phillips_2009_2016.png}
-  \fuentefigura{Williamson (2018), figura 15.5.}
-\end{frame}
-
-\begin{frame}{¿Qué aprendemos de la evidencia?}
-  \begin{itemize}
-    \setlength{\itemsep}{0.64em}
-    \item La relación incondicional entre inflación y holgura económica es débil e inestable.
-    \item Una curva de Phillips estructural no implica que todos los movimientos observados deban ubicarse sobre una misma curva.
-    \item La pendiente estimada puede cambiar con el anclaje de expectativas, la frecuencia de reajuste de precios y la composición de los choques.
-    \item La evidencia exige cautela: la curva de Phillips es un mecanismo del modelo, no una regularidad mecánica e invariable.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{¿Por qué puede ser baja la tasa natural?}
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item \textbf{Exceso mundial de ahorro:} una mayor oferta de fondos prestables reduce la tasa real de equilibrio.
-    \item \textbf{Estancamiento secular:} la escasez de oportunidades rentables reduce la demanda de inversión.
-    \item \textbf{Fricciones financieras:} una mayor demanda de activos seguros y restricciones de crédito deprimen la tasa segura.
-    \item En los tres casos, \(r_t^n\) puede caer a niveles muy bajos o incluso negativos.
-  \end{itemize}
-
-  \begin{block}{Problema de política}
-    Si la tasa nominal no puede reducirse lo suficiente, la tasa real permanece por encima de su nivel natural.
-  \end{block}
-\end{frame}
 
 \begin{frame}{Límite inferior de la tasa nominal}
-  Si la tasa nominal satisface \(R_t\geq 0\), entonces
+  Si la tasa nominal satisface \(R\geq 0\), entonces
   \[
-    r_t=R_t-E_t\pi_{t+1}\geq -E_t\pi_{t+1}.
+    r=R-\pi'\geq -\pi'.
   \]
   Cuando
   \[
-    \boxed{r_t^n<-E_t\pi_{t+1}},
+    r^*<-\pi',
   \]
-  ni siquiera \(R_t=0\) permite alcanzar la tasa real natural.
+  ni siquiera \(R=0\) permite alcanzar la tasa real natural.
 
   \begin{itemize}
     \setlength{\itemsep}{0.50em}
     \item La tasa real resulta demasiado alta.
-    \item El producto queda por debajo de \(Y_t^m\).
+    \item El producto queda por debajo de \(Y^*\).
     \item La inflación queda por debajo de su meta.
-    \item La política monetaria convencional queda restringida.
+    \item La política monetaria convencional se vuelve ineficaz.
   \end{itemize}
 \end{frame}
 
@@ -456,26 +769,18 @@
   \fuentefigura{Williamson (2018), figura 15.6.}
 \end{frame}
 
-\begin{frame}{Orientación futura}
-  La \cidehighlight{orientación futura} (\textit{forward guidance}) es un compromiso sobre la política monetaria futura.
-
-  \[
-    E_t\pi_{t+1}\uparrow
-    \quad\Longrightarrow\quad
-    r_t=R_t-E_t\pi_{t+1}\downarrow
-    \quad\Longrightarrow\quad
-    Y_t\uparrow,\ \pi_t\uparrow.
-  \]
+\begin{frame}{Forward guidance}
+  La \cidehighlight{guía prospectiva} (\textit{forward guidance}) es un compromiso sobre la política monetaria futura.
 
   \begin{itemize}
     \setlength{\itemsep}{0.52em}
-    \item En el límite inferior, \(R_t\) no puede caer, pero las expectativas de inflación sí pueden reducir la tasa real.
+    \item En el límite inferior, \(R\) no puede caer, pero las expectativas de inflación sí pueden reducir la tasa real.
     \item El banco central promete mantener una política expansiva en el futuro, incluso después de que la economía se recupere.
     \item La promesa desplaza la curva de Phillips y estimula el gasto presente.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Orientación futura en el límite inferior}
+\begin{frame}{Forward guidance en el ZLB}
   \centering
   \figura[6.25cm]{fig_15_7_forward_guidance.png}
   \fuentefigura{Williamson (2018), figura 15.7.}
@@ -484,226 +789,54 @@
 \begin{frame}{Credibilidad e inconsistencia temporal}
   \begin{itemize}
     \setlength{\itemsep}{0.62em}
-    \item La orientación futura funciona sólo si modifica las expectativas privadas.
+    \item La guía prospectiva funciona sólo si modifica las expectativas.
     \item Cuando llegue el futuro, el banco central tendrá incentivos para incumplir la promesa y evitar inflación excesiva.
     \item Si el público anticipa ese incumplimiento, la promesa no será creíble y no reducirá la tasa real presente.
-    \item La comunicación debe ser clara y estar respaldada por mecanismos de compromiso.
-  \end{itemize}
-
-  \begin{alertblock}{Tensión fundamental}
-    La política que conviene prometer hoy puede no ser la que convenga ejecutar mañana.
-  \end{alertblock}
-\end{frame}
-
-\section{Expectativas racionales y neo-fisherismo}
-
-\begin{frame}{Modelo NK con expectativas racionales}
-  Supongamos ausencia de choques y parámetros constantes. La demanda intertemporal satisface
-  \[
-    Y_t-Y_{t+1}
-    =-\frac{1}{d}\left(R_t-\pi_{t+1}-r^*\right),
-    \qquad d>0.
-  \]
-  Williamson simplifica la curva de Phillips a
-  \[
-    \pi_t=a(Y_t-Y^m),\qquad a>0,
-  \]
-  y, en el periodo siguiente,
-  \[
-    \pi_{t+1}=a(Y_{t+1}-Y^m).
-  \]
-
-  \begin{block}{Expectativas racionales}
-    Sin choques, los valores anticipados coinciden con los realizados: los agentes conocen el modelo y no cometen errores sistemáticos.
-  \end{block}
-\end{frame}
-
-\begin{frame}{Ley de movimiento de la inflación}
-  Al eliminar \(Y_t\) y \(Y_{t+1}\), obtenemos
-  \[
-    \boxed{
-      \pi_{t+1}
-      =
-      \frac{a(R_t-r^*)}{a+d}
-      +
-      \frac{d}{a+d}\pi_t
-    }.
-  \]
-
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item La inflación presente y la tasa nominal determinan la inflación futura.
-    \item Como \(0<d/(a+d)<1\), para una tasa nominal constante la inflación converge a un estado estacionario.
-    \item La tasa nominal fija el estado estacionario, pero no determina por sí sola la inflación inicial.
-  \end{itemize}
-
-  \begin{alertblock}{Indeterminación}
-    Existen múltiples trayectorias de inflación compatibles con una tasa nominal constante.
-  \end{alertblock}
-\end{frame}
-
-\begin{frame}{Tasa nominal constante}
-  \centering
-  \figura[5.95cm]{fig_15_8_nkre_constante.png}
-  \fuentefigura{Williamson (2018), figura 15.8.}
-\end{frame}
-
-\begin{frame}{Relación de Fisher de largo plazo}
-  En estado estacionario, \(\pi_{t+1}=\pi_t=\pi\). Por lo tanto,
-  \[
-    \boxed{\pi=R-r^*}.
-  \]
-
-  \begin{itemize}
-    \setlength{\itemsep}{0.64em}
-    \item Si \(r^*\) permanece constante, un aumento permanente de \(R\) eleva la inflación de largo plazo uno a uno.
-    \item Éste es el \cidehighlight{efecto Fisher de largo plazo}.
-    \item En el modelo, la causalidad va de la tasa nominal fijada por el banco central hacia la inflación de estado estacionario.
-    \item El resultado requiere interpretar el aumento de \(R\) como un cambio permanente y creíble del régimen monetario.
+    \item La comunicación debe ser clara y estar respaldada por compromiso.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Aumento permanente de la tasa nominal}
-  \centering
-  \figura[5.85cm]{fig_15_9_alza_tasa_nkre.png}
-  \fuentefigura{Williamson (2018), figura 15.9.}
+
+
+\section{Regla de Taylor}
+
+
+\begin{frame}{Regla de Taylor y política monetaria óptima (I)}
+
+La condición de primer orden del banco central establece
+\[
+  Y-Y^*=-\frac{\lambda_\pi}{\lambda_Y}\kappa(\pi-\pi^*).
+\]
+
+Si la inflación futura está anclada en la meta, $\pi'=\pi^*$, la tasa nominal que implementa el óptimo es
+\[
+  \boxed{R=r^*+\pi^*
+    + \phi_\pi(\pi-\pi^*) + \phi_Y(Y-Y^*)}
+\]
+donde $\phi_\pi >1$ y $\phi_Y>0$ dependen de $\frac{\lambda_\pi}{\lambda_Y}$ y de las pendientes de la curva IS y la NKPC.
 \end{frame}
 
-\begin{frame}{Dinámica de la inflación}
-  \centering
-  \figura[5.85cm]{fig_15_10_dinamica_inflacion.png}
-  \fuentefigura{Williamson (2018), figura 15.10.}
-\end{frame}
 
-\begin{frame}{La intuición neo-fisheriana}
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item Una tasa nominal permanentemente mayor debe ser compatible, en el largo plazo, con una inflación mayor si \(r^*\) no cambia.
-    \item Con expectativas racionales, los agentes anticipan la nueva trayectoria de inflación y ajustan sus decisiones intertemporales desde hoy.
-    \item En el modelo NKRE de Williamson, la inflación no cae inicialmente: converge hacia el nuevo estado estacionario más alto.
-    \item Esto contrasta con el experimento convencional de un aumento transitorio e inesperado de la tasa, que puede ser contractivo y desinflacionario.
-  \end{itemize}
 
-  \begin{alertblock}{Advertencia}
-    El resultado neo-fisheriano depende del carácter permanente, creíble y fiscalmente consistente del régimen; no es una correlación mecánica entre tasas e inflación.
-  \end{alertblock}
-\end{frame}
 
-\section{Reglas de Taylor}
+\begin{frame}{Modelo Nuevo Keynesiano Canónico}
 
-\begin{frame}{Regla de Taylor simplificada}
-  Williamson considera
-  \[
-    \boxed{
-      R_t=\max\left\{0,\,
-      h\pi_t+(1-h)\pi^*+r^*
-      \right\}.
-    }
-  \]
+El modelo se resume en tres ecuaciones:
+\begin{align*}
+  U_C
+  &= \beta(1+r)\,U_{C'}
+  && \text{IS (Ecuación de Euler)} \\[6pt]
+  \pi
+  &= \kappa(Y-Y^*)+\varphi\pi'
+  && \text{NKPC} \\[6pt]
+  R
+  &= r^*+\pi^*
+    + \phi_\pi(\pi-\pi^*) + \phi_Y(Y-Y^*)
+  && \text{Regla de política}
+\end{align*}
 
-  \begin{itemize}
-    \setlength{\itemsep}{0.56em}
-    \item \(\pi^*\) es la meta de inflación.
-    \item El operador \(\max\) incorpora el límite inferior \(R_t\geq 0\).
-    \item Si \(h>1\), la regla satisface el \cidehighlight{principio de Taylor}: la tasa nominal responde más que uno a uno a la inflación.
-    \item La intención es elevar la tasa real cuando la inflación aumenta.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Dos estados estacionarios}
-  \centering
-  \figura[5.95cm]{fig_15_11_regla_taylor.png}
-  \fuentefigura{Williamson (2018), figura 15.11.}
-\end{frame}
-
-\begin{frame}{Los peligros de la regla de Taylor}
-  \centering
-  \figura[5.95cm]{fig_15_12_dinamica_taylor.png}
-  \fuentefigura{Williamson (2018), figura 15.12.}
-\end{frame}
-
-\begin{frame}{¿Qué puede salir mal?}
-  \begin{itemize}
-    \setlength{\itemsep}{0.62em}
-    \item La regla tiene un estado estacionario deseado: \(\pi=\pi^*\) y \(R=r^*+\pi^*\).
-    \item También puede tener un estado estacionario no deseado: \(R=0\) y \(\pi=-r^*\).
-    \item Bajo el principio de Taylor, el estado deseado puede ser inestable y múltiples trayectorias convergen al equilibrio de baja inflación.
-    \item El banco central observa inflación insuficiente, desea reducir \(R\), pero ya se encuentra en el límite inferior.
-  \end{itemize}
-
-  \begin{alertblock}{Peligro}
-    Una regla diseñada para estabilizar la inflación puede producir indeterminación y una trampa persistente de baja inflación.
-  \end{alertblock}
-\end{frame}
-
-\begin{frame}{Una regla monetaria neo-fisheriana}
-  Williamson propone una regla por tramos. Si \(\pi_t<\pi^*\),
-  \[
-    R_t=r^*+\frac{a+d}{a}\pi^*-\frac{d}{a}\pi_t.
-  \]
-  Si \(\pi_t\geq\pi^*\),
-  \[
-    R_t=r^*-\frac{d}{a}\pi^*
-        +\frac{a+d}{a}E_t\pi_{t+1}.
-  \]
-
-  \begin{itemize}
-    \setlength{\itemsep}{0.48em}
-    \item Con inflación baja, la regla prescribe una tasa nominal más alta.
-    \item Con presiones inflacionarias futuras, la tasa responde más que proporcionalmente.
-    \item En el modelo, \(\pi_{t+1}=\pi^*\) después de cualquier inflación inicial inferior a la meta.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Inflación bajo la regla neo-fisheriana}
-  \centering
-  \figura[5.75cm]{fig_15_13_regla_neofisheriana.png}
-  \fuentefigura{Williamson (2018), figura 15.13.}
-\end{frame}
-
-\begin{frame}{Dos visiones de la política monetaria}
-  \small
-  \renewcommand{\arraystretch}{1.30}
-  \begin{tabularx}{\textwidth}{lYY}
-    \toprule
-      & \textbf{Visión convencional} & \textbf{Visión neo-fisheriana} \\
-    \midrule
-    Experimento
-      & Cambio transitorio de la tasa nominal.
-      & Cambio permanente y creíble del régimen. \\
-    Mecanismo inicial
-      & Mayor tasa real reduce gasto y actividad.
-      & Expectativas ajustan la trayectoria de inflación. \\
-    Inflación
-      & Una mayor tasa nominal reduce la inflación en el corto plazo.
-      & Una mayor tasa nominal eleva la inflación en el largo plazo y, en el NKRE, también su trayectoria. \\
-    Riesgo
-      & Recesión por endurecimiento excesivo.
-      & Indeterminación, falta de credibilidad o inconsistencia fiscal. \\
-    \bottomrule
-  \end{tabularx}
-\end{frame}
-
-\begin{frame}{Conclusiones}
-  \begin{itemize}
-    \setlength{\itemsep}{0.58em}
-    \item La curva de Phillips conecta inflación, brecha de producto y expectativas, pero su relación empírica incondicional es débil.
-    \item Una tasa natural baja puede llevar a la economía al límite inferior y volver insuficiente la política convencional.
-    \item La orientación futura intenta reducir la tasa real mediante expectativas, pero exige credibilidad y compromiso.
-    \item Con expectativas racionales, el modelo NK genera la relación de Fisher de largo plazo y resultados neo-fisherianos.
-    \item Las reglas de Taylor pueden admitir múltiples equilibrios; el diseño de política debe considerar expectativas, permanencia y consistencia del régimen.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}[plain]
-  \centering
-  \vfill
-  {\LARGE\color{CIDEBlue}\bfseries Inflación, expectativas y política monetaria}
-  \vspace{0.55cm}
-
-  {\large La dinámica depende tanto de la acción presente del banco central\\
-  como de las creencias sobre su conducta futura.}
-  \vfill
+Ver \href{https://crei.cat/wp-content/uploads/2016/07/cgg_jel1999.pdf}
+{Clarida, Galí y Gertler (1999).}
 \end{frame}
 
 \end{document}
