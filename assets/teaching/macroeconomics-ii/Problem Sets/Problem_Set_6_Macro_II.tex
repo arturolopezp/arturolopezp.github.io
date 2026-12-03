@@ -1,0 +1,158 @@
+% Compatibilidad con instalaciones MiKTeX cuyo formato base es anterior a
+% la versión instalada de Hyperref.
+\providecommand{\IfFormatAtLeastTF}[3]{#3}
+\providecommand{\IfFormatAtLeastT}[2]{}
+\providecommand{\IfFormatAtLeastF}[2]{#2}
+\providecommand{\IfDocumentMetadataTF}[2]{#2}
+\providecommand{\IfDocumentMetadataT}[1]{}
+\providecommand{\IfDocumentMetadataF}[1]{#1}
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\labelenumi}{\textnormal{(\alph{enumi})}}
+\pagestyle{plain}
+
+\let\enumerateoriginal\enumerate
+\let\endenumerateoriginal\endenumerate
+\renewenvironment{enumerate}{%
+  \enumerateoriginal
+  \setlength{\itemsep}{0.5em}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0.4em}%
+}{\endenumerateoriginal}
+
+\newcounter{problema}
+\newenvironment{problema}[1]{%
+  \par
+  \refstepcounter{problema}%
+  \addvspace{0.9em}%
+  \noindent\textbf{Ejercicio \theproblema. #1}
+  \par\nobreak\smallskip
+}{\par}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{Centro de Investigación y Docencia Económicas}}\\[0.25em]
+  {\large\textbf{Macroeconomía II}}\\[0.2em]
+  {\large\textbf{Problem Set 6: Modelo Nuevo Keynesiano Canónico}}\\[0.35em]
+  LECO -- Otoño 2026
+\end{center}
+
+\vspace{0.6em}
+
+\textbf{Ejercicio 1.} Considere el modelo Nuevo Keynesiano de dos periodos.
+\begin{align*}
+    y &= y'-\frac{1}{\sigma}(R-\pi'+\log\beta)
+    && \text{IS Dinámica}, \\[4pt]
+    \pi &= \kappa(y-y^*)+\varphi\pi'
+    && \text{NKPC}.
+\end{align*}
+Suponga que ocurre un aumento transitorio en la productividad total de los factores.
+\begin{enumerate}
+    \item Suponga que el banco central mantiene fija la tasa de interés nominal $R$. Determine los efectos de equilibrio del choque y explique los mecanismos de transmisión.
+
+    \item Suponga ahora que el banco central conduce su política monetaria siguiendo la regla de Taylor
+    \[
+      R=r^*+\pi^*+\phi_\pi(\pi-\pi^*)+\phi_y(y-y^*),
+    \]
+    donde $r^*$ es la tasa de interés real natural y $\pi^*$ es la
+    meta de inflación. Determine los efectos de equilibrio del
+    mismo choque. En particular, explique detalladamente el \textbf{mecanismo de transmisión monetaria}: cómo un ajuste de la tasa de interés nominal se transmite a la tasa de interés real, a la demanda agregada y a la inflación. 
+    \item Compare los dos escenarios. Explique cómo cambia la transmisión
+    del choque cuando la política monetaria es exógena y cuando responde
+    endógenamente a la tasa natural, a la desviación de la inflación
+    respecto de su meta y a la brecha del producto.
+\end{enumerate}
+
+\vspace{0.5em}
+
+
+\textbf{Ejercicio 2.} En el modelo Nuevo Keynesiano, suponga que disminuye el factor de descuento intertemporal de los hogares, $\beta$. Como resultado, los hogares valoran más el consumo presente en relación con el consumo futuro. Este cambio constituye un choque de preferencias.
+
+\begin{enumerate}
+    \item Suponga que el banco central mantiene fija la tasa de interés nominal $R$. Determine los efectos de equilibrio del choque y explique los mecanismos de transmisión. 
+
+    \item Suponga ahora que el banco central conduce su política monetaria siguiendo una regla de Taylor. ¿En qué dirección debería ajustar la tasa nominal el banco central para contrarrestar los efectos del choque sobre la brecha del producto y la inflación? Explique detalladamente el mecanismo de transmisión monetaria.
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 3.} En el modelo Nuevo Keynesiano, suponga que las empresas revisan a la baja sus expectativas sobre la productividad total de los factores futura.
+
+\begin{enumerate}
+    \item Determine los efectos de equilibrio. Explique detalladamente los mecanismos de transmisión.
+    \item Suponga ahora que la autoridad fiscal reduce el gasto público para estabilizar la economía con el objetivo de alcanzar una asignación eficiente. Determine los efectos de equilibrio.
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 4.} La autoridad fiscal elige el gasto público para alcanzar una asignación eficiente, mientras que el banco central busca mantener la inflación en su meta. La economía parte de un equilibrio y experimenta una caída transitoria de la productividad total de los factores.
+
+\begin{enumerate}
+    \item Muestre cómo distintas combinaciones de política fiscal y monetaria pueden permitir que ambas autoridades alcancen sus respectivos objetivos.
+    \item Discuta qué factores podrían determinar cuál de esas combinaciones se adopta.
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 5.} Se ha argumentado que el gobierno debería registrar un déficit fiscal durante las recesiones y un superávit durante las expansiones.
+\begin{enumerate}
+    \item Evalúe este argumento con el modelo Nuevo keynesiano. Explique bajo qué circunstancias esa política ayudaría a estabilizar la economía y cómo depende su respuesta del origen de la recesión o la expansión.
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 6.} En el modelo Nuevo Keynesiano, determine si un banco central que conduce su política monetaria de forma óptima debería ajustar su objetivo para la tasa de interés nominal ante cada uno de los siguientes choques. Apoye sus respuestas con diagramas y explique los mecanismos de transmisión.
+
+\begin{enumerate}
+    \item Un desplazamiento exógeno de la demanda de dinero. Analice por separado un aumento y una disminución.
+    \item Una revisión a la baja de la productividad total de los factores esperada para el periodo futuro.
+    \item Una caída de la productividad total de los factores en el periodo presente.
+\end{enumerate}
+
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 6.} En el modelo Nuevo Keynesiano, suponga que el banco central conduce su política monetaria a través de un regimen de metas de inflación estricto. Es decir, $\phi_y=0$ en la regla de Taylor. Determine los efectos de equilibrio ante cada uno de los siguientes choques. Apoye sus respuestas con diagramas y explique los mecanismos de transmisión.
+
+\begin{enumerate}
+\item Una revisión a la alza de la productividad total de los factores esperada para el periodo futuro.
+    \item Una caída de la productividad total de los factores en el periodo presente.
+    \item Un choque positivo de preferencias.
+    \item Un incremento transitorio de los precios.
+    \item Un aumento en las expectativas de inflación
+\end{enumerate}
+
+\vspace{0.5em}
+
+
+
+\textbf{Ejercicio 7.} Inicialmente, la inflación coincide con la meta del banco central y la brecha del producto es cero. A partir de ese equilibrio, disminuye el gasto público.
+
+\begin{enumerate}
+    \item Determine cómo depende la respuesta óptima del banco central del grado de rigidez de precios. Compare una economía en la que pocas empresas pueden reajustar sus precios con otra en la que muchas pueden hacerlo.
+\end{enumerate}
+
+\vspace{0.5em}
+
+\textbf{Ejercicio 8.} La tasa de interés nominal se encuentra en su límite inferior cero (\textit{zero lower bound}, ZLB). La inflación está por debajo de la meta y el producto por debajo de su nivel potencial.
+
+\begin{enumerate}
+    \item Analice si una compra de activos mediante expansión cuantitativa puede afectar el equilibrio en el modelo.
+    \item Analice si una política de guía prospectiva puede afectar el equilibrio en el modelo.
+\end{enumerate}
+
+\vspace{0.5em}
+
+
+\end{document}

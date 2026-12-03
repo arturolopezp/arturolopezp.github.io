@@ -595,17 +595,17 @@ Al sustituir en la ecuación anterior obtenemos la
 Supongamos que la brecha del costo marginal real es proporcional a la brecha del producto (procíclica),
 \[
   \mu+cmg-p
-  =\lambda(Y-Y^*),
+  =\lambda(y-y^*),
   \qquad \lambda>0,
 \]
-donde \(Y^*\) es la producción que prevalecería con precios flexibles. Entonces
+donde \(y^* = \log Y^*\) es el logaritmo de la producción que prevalecería con precios flexibles. Entonces,
 \[
   \boxed{
     \pi
     =\frac{\lambda(1-\theta)}{\theta(1+\beta\theta)}
-      (Y-Y^*)
+      (y-y^*)
      +\frac{\beta}{1+\beta\theta}\pi'
-  }.
+  }
 \]
 \end{frame}
 
@@ -617,14 +617,14 @@ donde \(Y^*\) es la producción que prevalecería con precios flexibles. Entonce
   $$
   Entonces, la NKPC se puede expresar como
   \[
-    \boxed{\pi=\kappa (Y-Y^*)+ \varphi \pi'},
+    \boxed{\pi=\kappa (y-y^*)+ \varphi \pi'},
     \qquad \kappa>0,\quad 0<\varphi<1.
   \]
 
   \begin{itemize}
     \setlength{\itemsep}{0.45em}
-    \item Si \(Y>Y^*\), los costos marginales aumentan $\implies$ inflación aumentan.
-    \item Si \(Y<Y^*\), los costos marginales disminuyen $\implies$ inflación se reduce.
+    \item Si \(y>y^*\), los costos marginales aumentan $\implies$ inflación aumentan.
+    \item Si \(y<y^*\), los costos marginales disminuyen $\implies$ inflación se reduce.
     \item Un aumento en las expectativas de inflación aumenta la inflación presente.
   \end{itemize}
 \end{frame}
@@ -633,26 +633,72 @@ donde \(Y^*\) es la producción que prevalecería con precios flexibles. Entonce
 
 \section{Modelo Nuevo Keynesiano Canónico}
 
-\begin{frame}{Política monetaria}
+
+\begin{frame}{Ecuación IS dinámica (I)}
 \small
-\begin{itemize}
-    \setlength{\itemsep}{0.7em}
 
-    \item El banco central fija la tasa de interés nominal $R$.
+Supongamos que $U(C,\ell) = \frac{C^{1-\sigma}}{1-\sigma} + \frac{\ell^{1-\psi}}{1-\psi}$.
+Como $Y=C$ y $Y'=C'$, la \textbf{ecuación de Euler} es
+\[
+  Y^{-\sigma}=\beta(1+r)(Y')^{-\sigma}.
+\]
+Tomando logaritmos y despejando $y=\log Y$:
+\begin{align*}
+  y &= -\frac{1}{\sigma}\bigl[\log(1+r)+ \log \beta \bigr] + y'
+\end{align*}
 
-    \item Por la ecuación de Fisher, la tasa de interés real $r$ está dada por
-    \[
-      r = R-\pi'
-    \]
-    tratando la aproximación de primer orden como una igualdad.
-    
-    \item La \cidehighlight{tasa de interés real natural}, o tasa de interés \textit{Wickselliana},
-    $r^*$, es la tasa real de equilibrio que prevalecería si los
-    precios fueran flexibles en ambos periodos. Es decir, la tasa real consistente con $Y=Y^*$.
-\end{itemize}
+Usando $\log(1+r)\simeq r$ y la ecuación de Fisher, obtenemos la \cidehighlight{Ecuación IS Dinámica}:
+\[
+  \boxed{
+    y = -\frac{1}{\sigma}(R-\pi' + \log \beta) + y'
+  }
+\]
+
 \end{frame}
 
-\begin{frame}{El Modelo Nuevo-Keynesiano con Curva de Phillips}
+\begin{frame}{Ecuación IS dinámica (II)}
+\small
+
+La misma ecuación IS se cumple en el equilibrio con precios
+flexibles:
+\[
+  y^*
+  = -\frac{1}{\sigma}(r^*+ \log \beta) + (y')^*
+\]
+
+Restamos esta ecuación de la IS del equilibrio con precios rígidos:
+\begin{align*}
+  y- y^*
+  =
+    -\frac{1}{\sigma}(r-r^*) + \bigl[y'- (y')^*\bigr]
+\end{align*}
+
+Por Fisher, la \cidehighlight{Ecuación IS dinámica en brechas} es
+\[
+  \boxed{
+    \tilde y  
+    =  -\frac{1}{\sigma}(R-\pi'-r^*) + \tilde y'
+  }
+\]
+donde $\tilde y = \log Y-\log Y^*$ y $\tilde y' = \log Y'-\log (Y')^*$.
+
+\end{frame}
+
+
+\begin{frame}{\textit{Non-policy block} (I)}
+    Así, obtenemos el \textit{non-policy block} en brechas del modelo Nuevo Keynesiano:
+\begin{align*}
+\tilde y
+  &=   -\frac{1}{\sigma}(R-\pi'-r^*) + \tilde y'
+  && \text{Ecuación IS Dinámica} \\[6pt]
+  \pi
+  &= \kappa\tilde y+\varphi\pi'
+  && \text{Curva de Phillips Nuevo Keynesiana}
+\end{align*}
+\end{frame}
+
+
+\begin{frame}{\textit{Non-policy block} (II)}
   \centering
   \figura[6.25cm]{fig_15_1_modelo_nk.png}
   \fuentefigura{Williamson (2018), figura 15.1.}
@@ -669,41 +715,170 @@ donde \(Y^*\) es la producción que prevalecería con precios flexibles. Entonce
     \item La tasa real determina la demanda agregada y el la producción \(Y=Y^d(r)\).
     \item Dado \(Y\), la curva de Phillips determina la inflación presente:
     \[
-      \pi=\kappa(Y-Y^m)+\varphi \pi'.
+      \pi=\kappa(y-y^*)+\varphi \pi'.
     \]
   \end{enumerate}
 \end{frame}
 
 
 \begin{frame}{Política monetaria óptima (I)}
-El banco central resuelve el siguiente problema
-\[
-  \min_{\tilde \pi,\tilde Y}\; L = 
-  \lambda_\pi(\pi-\pi^*)^2+\lambda_Y(Y-Y^*)^2
-  \quad \text{s.a.}\quad
-  \pi=\kappa(Y-Y^*)+\varphi\pi',
-\]
-donde $L$ es la función de \cidehighlight{pérdida social}.
-
-\vspace{0.3cm}
-De las C.P.O., obtenemos:
-\[
-  \boxed{Y-Y^*=-\frac{\lambda_\pi}{\lambda_Y}\kappa(\pi-\pi^*)}
-\]
+El banco central resuelve el siguiente problema:
+\begin{align*}
+     \min_{\pi, y}\; \mathbb{L} &= 
+  (\pi-\pi^*)^2+\vartheta(y-y^*)^2
+  \\ 
+  &\qquad \quad  \text{\textit{s.a.}}
+  \\
+  \pi&=\kappa(y-y^*)+\varphi\pi',
+\end{align*}
+donde $\mathbb{L}$ es una función de \cidehighlight{pérdida social}.
 
 \begin{itemize}
-\small
-    \item El banco central enfrenta una disyuntiva entre inflación y actividad.
-    \item Si la inflación supera la meta, el banco central acepta una brecha negativa del producto para contenerla. En ese punto, el beneficio marginal de reducir la inflación iguala el costo marginal de ampliar la brecha del producto.
+    \item La función $\mathbb{L}$ representa las \cidehighlight{preferencias del banco central}.
+    \item El parámetro $\vartheta$ se suele interpretar como el peso que el banco le da a las desviaciones del producto.
 \end{itemize}
 
 \end{frame}
 
+
 \begin{frame}{Política monetaria óptima (II)}
+De las C.P.O. obtenemos la siguiente condición de optimalidad:
+\[
+  \boxed{y-y^*=-\frac{\kappa}{\vartheta}(\pi-\pi^*)}
+\]
+\begin{itemize}
+    \item El banco central enfrenta una disyuntiva entre inflación y actividad: ante presiones inflacionarias, debe llevar el producto por debajo de su nivel eficiente. De este modo, genera una brecha negativa que modera el aumento de la inflación.
+    \item El banco central aplica esta política de \textit{leaning against the wind} hasta el punto en que se satisface la condición de optimalidad.
+    \item En ese punto, el beneficio marginal de reducir la inflación iguala el costo marginal de ampliar la brecha del producto.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Política monetaria óptima (III)}
   \centering
   \figura[6.25cm]{fig_15.2.3.png}
   \fuentefigura{Kurlat (2020), figura 15.2.3}
 \end{frame}
+
+
+\begin{frame}{Política monetaria óptima (IV)}
+Sustituimos la condición de optimalidad en la curva de Phillips y obtenemos la \cidehighlight{desviación óptima de la inflación respecto de la meta}:
+\[
+    \pi-\pi^*
+    =\frac{\vartheta}{\vartheta+\kappa^2}
+      \bigl(\varphi\pi'-\pi^*\bigr)
+\]
+Sustituimos la NKPC en la condición de optimalidad y obtenemos la \cidehighlight{brecha óptima del producto}:
+\[
+    \tilde y
+    =\frac{\kappa}{\vartheta+\kappa^2}
+     \pi^*
+\]
+\end{frame}
+
+
+
+
+
+
+\begin{frame}{Regla de Taylor (I)}
+\begin{itemize}
+    \item ¿Qué respuesta de política monetaria permite alcanzar la inflación y la brecha del producto que minimizan la pérdida social derivada de los \textit{trade-offs} de política monetaria?
+    \item Si la inflación supera su meta, la condición de optimalidad exige una brecha negativa del producto. La pregunta es cómo inducirla.
+    \item Supongamos que el banco central sigue la siguiente \cidehighlight{regla de Taylor}:
+\end{itemize}
+
+
+\[
+R=r^*+\pi^*+\phi_\pi(\pi-\pi^*)+\phi_y(y-y^*)
+\]
+
+\end{frame}
+
+\begin{frame}{Regla de Taylor (II)}
+Supongamos que $\tilde y'=0$. Sustituyendo la regla de Taylor en la IS dinámica y despejando $\tilde y$, obtenemos la brecha del producto inducida:
+\begin{align*}
+  \tilde y
+    &=\frac{\phi_\pi-1}{\sigma+\phi_y+\kappa\phi_\pi}\pi^*
+\end{align*}
+Sustituimos en la NKPC:
+\[
+  \pi=\frac{(\phi_\pi-1)\kappa}{\sigma+\phi_y+\kappa\phi_\pi}\pi^*
+\]
+Esta ecuación determina la inflación de equilibrio bajo la regla de Taylor.
+\end{frame}
+
+\begin{frame}{Regla de Taylor (III)}
+\small
+La regla de Taylor consigue el óptimo si la brecha del producto
+que induce satisface la condición de optimalidad:
+\[
+  \underbrace{\frac{\phi_\pi-1}{\sigma+\phi_y+\kappa\phi_\pi}\pi^*}
+    _{\text{Brecha bajo la regla de Taylor}}
+  =
+  \underbrace{\frac{\kappa}{\vartheta+\kappa^2}
+     \pi^*}
+    _{\text{Brecha exigida por el óptimo}}
+\]
+Por lo tanto, la regla de Taylor implementa una política monetaria óptima si y solo si
+\[
+  \boxed{
+    \phi_\pi
+    =1+\frac{\kappa}{\vartheta}(\sigma+\phi_y+\kappa)>1
+  }
+\]
+\cidehighlight{Principio de Taylor}. Dada la brecha del producto,
+un aumento de 1 p.p. en la inflación lleva al banco central a subir
+la tasa nominal en más de 1 p.p.
+\end{frame}
+
+
+
+
+
+
+
+\begin{frame}{Regla de Taylor (IV)}
+Además, la regla de Taylor implementa una política óptima si y solo si
+\[
+  \phi_\pi
+  = \phi_y
+    + \underbrace{
+        1+\frac{\kappa}{\vartheta}(\sigma+\kappa)
+        +\frac{\kappa-\vartheta}{\vartheta}\phi_y
+      }_{>0\;\text{si }\vartheta\leq\kappa}
+\]
+Por lo tanto,
+\[
+  \boxed{\phi_\pi>\phi_y}
+\]
+La tasa nominal responde más a un punto porcentual adicional de inflación que a un punto porcentual adicional de brecha del producto, manteniendo fija la otra variable: la regla de política monetaria óptima es \cidehighlight{hawkish}.
+
+\end{frame}
+
+
+\begin{frame}{Modelo Nuevo Keynesiano Canónico}
+
+El modelo Nuevo Keynesiano se resume en tres ecuaciones:
+\begin{align*}
+\tilde y
+  &= -\frac{1}{\sigma}(R-\pi'-r^*) +  \tilde y'
+  && \text{Ecuación IS Dinámica} \\[6pt]
+  \pi
+  &= \kappa\tilde y+\varphi\pi'
+  && \text{Curva de Phillips Nuevo Keynesiana} \\[6pt]
+  R
+  &= r^*+\pi^*
+    + \phi_\pi(\pi-\pi^*) + \phi_y(y-y^*)
+  && \text{Regla de política}
+\end{align*}
+
+Ver \href{https://crei.cat/wp-content/uploads/2016/07/cgg_jel1999.pdf}
+{Clarida, Galí y Gertler (1999)}; \href{https://joseordinola2014.wordpress.com/wp-content/uploads/2014/11/gali_the-new-keynesian-approach-to-monetary-policy-analisys.pdf}{Galí (2008)}.
+\end{frame}
+
+
+
 
 
 \begin{frame}{Caída de la tasa real natural (I)}
@@ -798,46 +973,6 @@ De las C.P.O., obtenemos:
 
 
 
-\section{Modelo de Tres Ecuaciones}
-
-
-\begin{frame}{Regla de Taylor y política monetaria óptima}
-
-La condición de primer orden del banco central establece
-\[
-  Y-Y^*=-\frac{\lambda_\pi}{\lambda_Y}\kappa(\pi-\pi^*).
-\]
-
-Si las expectativas de inflación están ancladas en la meta, $\pi'=\pi^*$, la tasa nominal que implementa el óptimo es
-\[
-  \boxed{R=r^*+\pi^*
-    + \phi_\pi(\pi-\pi^*) + \phi_Y(Y-Y^*)}
-\]
-donde $\phi_\pi >1$ y $\phi_Y>0$ dependen de $\frac{\lambda_\pi}{\lambda_Y}$ y de las pendientes de la curva IS y la NKPC.
-\end{frame}
-
-
-
-
-\begin{frame}{Modelo Nuevo Keynesiano Canónico}
-
-El modelo se resume en tres ecuaciones:
-\begin{align*}
-  U_C
-  &= \beta(1+r)\,U_{C'}
-  && \text{IS (Ecuación de Euler)} \\[6pt]
-  \pi
-  &= \kappa(Y-Y^*)+\varphi\pi'
-  && \text{NKPC} \\[6pt]
-  R
-  &= r^*+\pi^*
-    + \phi_\pi(\pi-\pi^*) + \phi_Y(Y-Y^*)
-  && \text{Regla de política}
-\end{align*}
-
-Ver \href{https://crei.cat/wp-content/uploads/2016/07/cgg_jel1999.pdf}
-{Clarida, Galí y Gertler (1999).}
-\end{frame}
 
 \end{document}
 
