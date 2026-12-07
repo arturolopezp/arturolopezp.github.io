@@ -131,6 +131,13 @@ problem_sets:
     materials:
       - name: Problem Set
         url: /assets/teaching/macroeconomics-ii/Problem%20Sets/Problem_Set_5_Macro_II.pdf
+
+  - week: Problem Set 6
+    topic: The New Keynesian Model
+    description: Price rigidity, the monetary transmission mechanism, macroeconomic stabilization, and optimal monetary policy in the Canonical New Keynesian model.
+    materials:
+      - name: Problem Set
+        url: /assets/teaching/macroeconomics-ii/Problem%20Sets/Problem_Set_6_Macro_II.pdf
 ---
 
 <div class="course">
