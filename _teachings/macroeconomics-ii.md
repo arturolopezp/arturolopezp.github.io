@@ -11,7 +11,7 @@ time: Tuesdays and Thursdays, 8:00-9:30 am
 course_id: macroeconomics-ii
 schedule:
   - week: Lecture 1
-    date: Aug 25
+    date: Aug 25th
     topic: Welcome and introduction
     description: Course overview and some thoughts on macroeconomic theory and empirical macro.
     materials:
@@ -19,7 +19,7 @@ schedule:
         url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_01_Introducción.pdf
 
   - week: Lecture 2
-    date: Aug 27
+    date: Aug 27th
     topic: Consumer and Firm Behavior
     description: Optimal decision-making by representative households and firms in a one-period model.
     materials:
@@ -27,7 +27,7 @@ schedule:
         url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_02_Consumidor_Empresa.pdf
 
   - week: Lecture 3
-    date: Sept 3
+    date: Sept 3rd
     topic: General Equilibrium in a One-Period Economy
     description: General equilibrium in a two-agents-one-period model with Government.
     materials:
@@ -35,7 +35,7 @@ schedule:
         url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_03_Equilibrio_General_Economia_Cerrada.pdf
 
   - week: Lecture 4
-    date: Sept 17
+    date: Sept 17th
     topic: The Consumption-Savings Decision
     description: Introduction to intertemporal decision-making and dynamic modeling through the consumption–saving problem.
     materials:
@@ -43,7 +43,7 @@ schedule:
         url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_04_Consumo_Intertemporal.pdf        
 
   - week: Lecture 5
-    date: Sept 24
+    date: Sept 24th
     topic: A Real Intertemporal Model with Investment
     description: General Equilibrium in a Two-Period Real Economy with Investment.
     materials:
@@ -51,12 +51,36 @@ schedule:
         url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_05_Modelo_Intertemporal_Real_Inversion.pdf    
 
   - week: Lecture 6
-    date: Oct 22
+    date: Oct 22nd
     topic: Money, Banking, Prices and Monetary Policy
     description: A monetary intertemporal model.
     materials:
       - name: Lecture Slides
-        url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_06_Dinero_Banca_Precios_Politica_Monetaria.pdf    
+        url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_06_Dinero_Banca_Precios_Politica_Monetaria.pdf 
+
+  - week: Lecture 7
+    date: Nov 12th
+    topic: Real Business Cycle Model
+    description: The two-period Real Business Cycle (RBC) model and the role of monetary policy under general equilibrium with flexible prices and wages.
+    materials:
+      - name: Lecture Slides
+        url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_07_Ciclos_Economicos_Reales.pdf
+
+  - week: Lecture 8
+    date: Nov 24th
+    topic: New Keynesian Economics
+    description: Introducing nominal rigidities into the RBC framework, the non-neutrality of money, and the stabilization role of monetary policy under sticky prices.
+    materials:
+      - name: Lecture Slides
+        url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_08_Nueva_Economia_Keynesiana_Precios_Rigidos.pdf
+
+  - week: Lecture 9
+    date: Dec 1st
+    topic: The Canonical New Keynesian Model
+    description: Monopolistic competition, Calvo pricing, and the microfoundations of the three-equation New Keynesian model. Monetary policy rules and optimal monetary policy.
+    materials:
+      - name: Lecture Slides
+        url: /assets/teaching/macroeconomics-ii/Slides/Macro-II_09_Modelo NK Canónico.pdf 
 
 
 problem_sets:
