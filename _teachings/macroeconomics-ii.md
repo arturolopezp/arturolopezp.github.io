@@ -139,7 +139,7 @@ problem_sets:
       - name: Problem Set
         url: /assets/teaching/macroeconomics-ii/Problem%20Sets/Problem_Set_6_Macro_II.pdf
 
- - week: Mock Exam II
+  - week: Mock Exam II
     topic: Second term
     description: The New Keynesian Model
     materials:
