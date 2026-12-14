@@ -1,0 +1,239 @@
+% Compatibilidad con instalaciones MiKTeX cuyo formato base es anterior a
+% la versión instalada de Hyperref.
+\providecommand{\IfFormatAtLeastTF}[3]{#3}
+\providecommand{\IfFormatAtLeastT}[2]{}
+\providecommand{\IfFormatAtLeastF}[2]{#2}
+\providecommand{\IfDocumentMetadataTF}[2]{#2}
+\providecommand{\IfDocumentMetadataT}[1]{}
+\providecommand{\IfDocumentMetadataF}[1]{#1}
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\labelenumi}{\textnormal{(\alph{enumi})}}
+\pagestyle{plain}
+
+\let\enumerateoriginal\enumerate
+\let\endenumerateoriginal\endenumerate
+\renewenvironment{enumerate}{%
+  \enumerateoriginal
+  \setlength{\itemsep}{0.5em}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0.4em}%
+}{\endenumerateoriginal}
+
+\newcounter{problema}
+\newenvironment{problema}[1]{%
+  \par
+  \refstepcounter{problema}%
+  \addvspace{0.9em}%
+  \noindent\textbf{Ejercicio \theproblema\ (#1 puntos). }%
+  \ignorespaces
+}{\par}
+
+
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{Centro de Investigación y Docencia Económicas}}\\[0.25em]
+  {\large\textbf{Licenciatura en Economía -- Otoño 2026}}\\[0.35em]
+  {\large\textbf{Macroeconomía II}}\\[0.2em]
+  Examen Mock II
+\end{center}
+
+\textbf{Matrícula:} \rule{15cm}{0.4pt}
+
+\small
+Anote su matrícula con pluma, \textbf{no incluya su nombre}.
+Responda cada inciso de \textbf{forma detallada} y con
+\textbf{letra legible}.
+
+
+\vspace{0.6em}
+
+% ---------------------------------------------------------
+% EJERCICIO 1
+% ---------------------------------------------------------
+
+\begin{problema}{30} Tras el levantamiento de las restricciones sanitarias asociadas a la pandemia de COVID-19, los hogares estadounidenses mostraron un mayor interés por viajar, acudir a restaurantes y conciertos, y adquirir bienes cuyo consumo habían pospuesto durante el confinamiento. Una encuesta revela que, incluso entre aquellos hogares cuyo ingreso, riqueza y perspectivas laborales permanecieron sin cambios, aumentó la disposición a sacrificar consumo futuro en favor de un mayor consumo presente.
+
+Simultáneamente, la administración del presidente Joe Biden implementó una política fiscal expansiva con el objetivo de impulsar la recuperación económica. Sin embargo, la guerra en Ucrania y la persistencia de las disrupciones en las cadenas globales de valor mantenían la capacidad productiva de la economía por debajo de su nivel previo a la pandemia.
+
+Suponga que las expectativas de inflación se encuentran ancladas en la meta del banco central. Utilizando el modelo Nuevo Keynesiano, responda lo siguiente.
+
+\begin{enumerate}
+    \item Determine los efectos de equilibrio si el banco central
+    mantiene constante la tasa de interés nominal.
+
+    \item Suponga ahora que el banco central conduce su política
+    monetaria de acuerdo con una regla de Taylor:
+    \[
+      R=r^*+\pi^*+\phi_\pi(\pi-\pi^*)+\phi_y(y-y^*),
+    \]
+    donde $\phi_\pi>1$ y $\phi_y>0$. Determine los efectos de equilibrio
+    y explique detalladamente el mecanismo de transmisión monetaria.
+
+    \item ¿Cómo cambiarían sus resultados si todas las empresas
+    pudieran reajustar sus precios en cada periodo?
+\end{enumerate}
+
+\end{problema}
+
+\vspace{0.5em}
+
+\begin{problema}{30} Durante 2023, Panamá experimentó una sequía severa. La disminución en los niveles de agua de los lagos que abastecen al Canal de Panamá obligó a restringir el tránsito diario de embarcaciones y la cantidad de mercancías que estas podían transportar. 
+
+Considere una economía en la que, como consecuencia de este fenómeno, las empresas requieren emplear una mayor cantidad de factores de
+producción para producir la misma cantidad de bienes y servicios.
+No obstante, se anticipa que las condiciones climatológicas se normalizarán en el
+futuro.
+
+Utilizando el modelo Nuevo Keynesiano, suponiendo que la economía se encuentra en su equilibrio de precios flexibles y la inflación coincide con la meta del banco central, responda lo siguiente.
+
+\begin{enumerate}
+    \item Determine los efectos de equilibrio si el banco central
+    mantiene constante la tasa de interés nominal.
+
+    \item Suponga ahora que el banco central conduce su política
+    monetaria de acuerdo con una regla de Taylor:
+    \[
+      R=r^*+\pi^*+\phi_\pi(\pi-\pi^*)+\phi_y(y-y^*),
+    \]
+    donde $\phi_\pi>1$ y $\phi_y>0$. Determine los efectos de equilibrio
+    y explique detalladamente el mecanismo de transmisión monetaria.
+
+    \item Un analista económico sostiene que, ante una contracción de
+    la actividad económica, cualquier incremento en la tasa de interés
+    de referencia sería contraproducente. Evalúe esta afirmación a
+    partir de sus resultados.
+\end{enumerate}
+
+\end{problema}
+
+\vspace{0.5em}
+
+% ---------------------------------------------------------
+% EJERCICIO 2
+% ---------------------------------------------------------
+
+\begin{problema}{30} Considere el modelo Nuevo Keynesiano. Suponga que la economía parte de su equilibrio natural y experimenta un aumento permanente en la productividad total de los factores.
+
+\begin{enumerate}
+    \item Determine los efectos de equilibrio y explique
+    detalladamente los mecanismos de transmisión.
+
+    \item Considere los siguientes hechos estilizados del ciclo
+    económico.
+
+    \begin{table}[H]
+        \centering
+        \caption{Principales hechos estilizados del ciclo económico}
+        \label{tab:hechos_estilizados}
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            Variable
+            & \shortstack{Desviación\\estándar}
+            & \shortstack{Desviación estándar\\relativa al PIB}
+            & \shortstack{Correlación\\con el PIB} \\
+            \midrule
+            PIB
+            & $1.6\%$ & $1.00$ & $1.00$ \\
+            Consumo
+            & $1.2\%$ & $0.74$ & $0.78$ \\
+            Inversión
+            & $7.3\%$ & $4.59$ & $0.83$ \\
+            Gasto público
+            & $3.3\%$ & $2.06$ & $0.16$ \\
+            Empleo
+            & $1.8\%$ & $1.13$ & $0.85$ \\
+            Residuo de Solow
+            & $1.3\%$ & $0.78$ & $0.80$ \\
+            Salarios reales
+            & $0.7\%$ & $0.47$ & $0.31$ \\
+            Tasa de interés nominal
+            & $1.1\%$ & $0.68$ & $0.38$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    Contraste las predicciones del modelo obtenidas en el inciso
+    (a) con la evidencia empírica presentada en el cuadro.
+    ¿Qué hechos estilizados del ciclo económico es capaz de
+    reproducir el modelo? Discuta si los choques
+    permanentes de productividad y los mecanismos de transmisión
+    estudiados constituyen una explicación
+    satisfactoria de las fluctuaciones económicas observadas.
+\end{enumerate}
+
+\end{problema}
+
+\vspace{0.5em}
+
+
+% ---------------------------------------------------------
+% EJERCICIO 4
+% ---------------------------------------------------------
+
+\begin{problema}{40} Suponga que la sustitución de uno de los subgobernadores del Banco de México modifica la composición de su Junta de Gobierno, de tal
+forma que la mayoría de sus integrantes ahora presenta un perfil más \textit{hawkish}.
+
+Considere el problema de política monetaria óptima:
+\begin{align*}
+    \min_{\pi,y}\quad
+    &\mathbb{L}=(\pi-\pi^*)^2+\vartheta(y-y^*)^2 \\
+    \text{s.a.}\quad
+    &\pi=\kappa(y-y^*)+\varphi\pi'+u,
+\end{align*}
+donde $\pi^*$ es la meta de inflación, $y^*$ es el nivel eficiente
+del logaritmo del producto, $\pi'$ es la inflación esperada para
+el periodo siguiente y $u$ es un choque exógeno de costos. Suponga
+que $\kappa>0$, $\vartheta>0$ y $0<\varphi<1$.
+
+\begin{enumerate}
+    \item Obtenga la condición de optimalidad del banco central e interprete su significado económico.
+
+    \item Represente gráficamente el cambio en las preferencias de la Junta de Gobierno en el plano $(\tilde y,\pi)$.
+
+    \item Un analista financiero sostiene que la incorporación del
+    nuevo subgobernador equivale, en la práctica, a una reducción
+    de la meta de inflación del Banco de México. Evalúe esta
+    afirmación.
+
+    \item Suponga que un conflicto geopolítico ocasiona un choque
+    exógeno positivo de costos. Compare gráficamente
+    la respuesta óptima del banco central bajo ambas composiciones de la Junta de Gobierno e interprete.
+\end{enumerate}
+
+\end{problema}
+
+\vspace{0.5em}
+
+% ---------------------------------------------------------
+% EJERCICIO 5
+% ---------------------------------------------------------
+
+\begin{problema}{30} En septiembre de 2012, con la tasa de fondos federales en un intervalo de entre $0$ y $0.25\%$, la Reserva Federal anunció la tercera ronda de flexibilización cuantitativa (QE3), que consistió en la adquisición mensual de activos financieros privados. Asimismo, anticipó que mantendría tasas de interés excepcionalmente bajas al menos hasta mediados de 2015.
+
+Considere el modelo Nuevo Keynesiano. Suponga que la economía se encuentra con una brecha del producto negativa ($y - y^*<0$) y una tasa de inflación inferior a la meta de la Reserva Federal.
+
+\begin{enumerate}
+    \item Analice por separado la efectividad de ambas medidas para estabilizar la economía. Explique los mecanismos de transmisión correspondientes.
+
+    \item Suponga que los hogares interpretan el anuncio sobre la
+    trayectoria futura de las tasas de interés como evidencia de que la Reserva Federal dispone de información desfavorable sobre las perspectivas de crecimiento de la economía. ¿Cómo cambiarían sus resultados?
+\end{enumerate}
+
+\end{problema}
+
+\end{document}
