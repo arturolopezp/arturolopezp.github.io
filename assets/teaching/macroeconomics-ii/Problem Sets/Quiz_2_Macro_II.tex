@@ -1,0 +1,247 @@
+\documentclass[12pt]{article}
+
+% Configuración de página
+\usepackage[margin=.85in]{geometry}
+
+% Referencias
+\usepackage{natbib}
+\usepackage{nicefrac}
+
+% Colores principales
+\usepackage[table]{xcolor}
+\definecolor{mainblue}{HTML}{2c3e50}
+\definecolor{darkblue}{HTML}{003366}
+\definecolor{lightgray}{HTML}{f7f9fb}
+
+% Fuentes y tipografía
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Configuración de títulos
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% Configuración del título principal
+\usepackage{titling}
+\pretitle{\begin{center}\LARGE\bfseries\vskip -3em}
+\posttitle{\par\end{center}\vskip -3em}
+\preauthor{\begin{center}\vskip -2.8em}
+\postauthor{\par\end{center}\vskip -2.5em}
+\predate{\begin{center}\vskip -2.6em}
+\postdate{\par\end{center}\vskip -1em}
+
+% Headers y footers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Macroeconomía II: Quiz 2}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\leaders\hrule height \headrulewidth\hfill}
+}
+
+% Configuración del TOC
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsubsecfont}{}
+\renewcommand{\cftsecpagefont}{}
+\renewcommand{\cftsubsecpagefont}{}
+
+% Espaciado y márgenes
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% Configuración de enlaces
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=darkblue,
+  citecolor=darkblue
+}
+
+% Configuración de código para saltos de línea y tamaño
+\usepackage{framed}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{etoolbox}
+\definecolor{codebg}{RGB}{250,250,255}
+\definecolor{shadecolor}{named}{codebg}
+
+\makeatletter
+\@ifundefined{Shaded}{
+  \newenvironment{Shaded}
+    {\begin{snugshade}\scriptsize}
+    {\end{snugshade}}
+}{
+  \renewenvironment{Shaded}
+    {\begin{snugshade}\scriptsize}
+    {\end{snugshade}}
+}
+\makeatother
+
+\fvset{
+  breaklines=true,
+  breaksymbol=\textcolor{gray}{\tiny$\hookrightarrow$}
+}
+
+% Configuración de tcolorbox
+\usepackage[most]{tcolorbox}
+\tcbset{
+  colframe=blue!30!black,
+  colback=white,
+  breakable,
+  enhanced,
+  boxrule=0.5mm,
+  sharp corners,
+  fonttitle=\bfseries,
+  coltitle=white,
+  colbacktitle=blue!30!black
+}
+\newtcolorbox{solution}{title=Solution}
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+
+% LaTeX
+\usepackage{bbm}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Math
+\usepackage{amsthm,amsmath,amssymb}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\tcbuselibrary{theorems}
+
+\tcolorboxenvironment{example}{
+  enhanced,
+  borderline north={0.5pt}{0pt}{black},
+  borderline south={0.5pt}{0pt}{black},
+  boxrule=0pt,
+  frame hidden,
+  before upper={\parindent15pt},
+  footnote style
+}
+
+\tcolorboxenvironment{exercise}{
+  enhanced,
+  borderline north={0.5pt}{0pt}{black},
+  borderline south={0.5pt}{0pt}{black},
+  boxrule=0pt,
+  frame hidden,
+  before upper={\parindent15pt},
+  footnote style
+}
+
+\tcolorboxenvironment{remark}{
+  enhanced,
+  borderline north={0.5pt}{0pt}{blue},
+  borderline south={0.5pt}{0pt}{blue},
+  boxrule=0pt,
+  frame hidden,
+  before upper={\parindent15pt},
+  footnote style
+}
+
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\newtheorem*{exercise}{Ex}
+
+% Información del documento
+\title{\large Macroeconomía II \vspace{0.05cm}}
+\author{
+  Centro de Investigación y Docencia Económicas\\
+  \vspace{-0.05cm}
+  Licenciatura en Economía -- Otoño 2026\\
+  \vspace{-0.05cm}
+  Quiz 2
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-.5cm}
+
+\textbf{Matrícula:} \rule{15cm}{0.4pt}
+
+\small
+Anote su matrícula con pluma, \textbf{no incluya su nombre}.
+Responda cada inciso de \textbf{forma detallada} y con
+\textbf{letra legible}.
+
+\vspace{.4cm}
+
+\normalsize
+
+\textbf{Ejercicio 1. (100 puntos)} Con el objetivo de aprovechar la relocalización de cadenas productivas hacia América del Norte, el gobierno mexicano decide implementar temporalmente un programa de inversión pública en infraestructura eléctrica, hídrica, logística y digital. Suponga que la nueva infraestructura elimina cuellos de botella, generando un aumento permanente en la productividad total de los factores.
+
+Utilizando el modelo RBC, responda lo siguiente:
+
+\begin{enumerate}
+
+    \item[(a)] \textbf{(50 puntos)} Determine los efectos de equilibrio del programa sobre la producción, el consumo, la inversión, el empleo, el salario real, la tasa de interés real y el nivel de precios. Explique los desplazamientos en los mercados de trabajo, bienes y dinero. Distinga claramente entre los efectos directos del programa fiscal y los efectos adicionales del incremento de la productividad.
+
+    \item[(b)] \textbf{(50 puntos)} Considere los hechos estilizados presentados en la Tabla \ref{tab:hechos_estilizados}.
+    \begin{table}[htbp]
+        \centering
+        \caption{Principales hechos estilizados del ciclo económico}
+        \label{tab:hechos_estilizados}
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            Variable
+            & \shortstack{Desviación\\estándar}
+            & \shortstack{Desviación estándar\\relativa al PIB}
+            & \shortstack{Correlación\\con el PIB} \\
+            \midrule
+            PIB
+            & $1.6\%$ & $1.00$ & $1.00$ \\
+            Consumo
+            & $1.2\%$ & $0.74$ & $0.78$ \\
+            Inversión
+            & $7.3\%$ & $4.59$ & $0.83$ \\
+            Gasto público
+            & $3.3\%$ & $2.06$ & $0.16$ \\
+            Empleo
+            & $1.8\%$ & $1.13$ & $0.85$ \\
+            Residuo de Solow
+            & $1.3\%$ & $0.78$ & $0.80$ \\
+            Salarios reales
+            & $0.7\%$ & $0.47$ & $0.31$ \\
+            Tasa de interés nominal
+            & $1.1\%$ & $0.68$ & $0.38$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    
+    ¿Bajo qué supuestos puede este tipo de choque, en el modelo RBC, replicar los
+    hechos estilizados del ciclo económico? Especifique qué efectos deben dominar.
+
+\end{enumerate}
+
+\end{document}
